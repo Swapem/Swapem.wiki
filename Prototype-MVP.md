@@ -1,10 +1,10 @@
 1. Finish views (UI)
 2. Figure out when/where to push GPS coordinates to backend periodically.
 3. Implement Profiles
-* Creating Profiles
-* Edit profiles
-* Save profiles into local Storage
-* Options: AsyncStorage, react-native-db-models, react-native-storage, need to be able to access profiles globally
+    * Creating Profiles
+    * Edit profiles
+    * Save profiles into local Storage
+    * Options: AsyncStorage, react-native-db-models, react-native-storage, need to be able to access profiles globally
 4. Push notification
 * Register for apple development
 * Set-up push
