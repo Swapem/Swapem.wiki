@@ -33,11 +33,11 @@ Location data will be sent periodically by users to the DeviceLocations table wi
     var point2 = new Parse.GeoPoint({latitude: 40.0, longitude: -40.0});
 
     deviceLocation.save({
-      UUID: "sampleUUID3",
-      DeviceToken: "sampleToken3",
-      Name: "Ann3",
-      Searching: false,
-      Location: point
+      uuid: "sampleUUID3",
+      deviceToken: "sampleToken3",
+      name: "Ann3",
+      searching: false,
+      location: point
     }, {
       success: function(gameScore) {
         // The object was saved successfully.
@@ -62,7 +62,7 @@ Search for users that:
 * Has "Searching" set to true
 * is within 100m
 
-query.notEqualTo("DeviceToken", {User's Device Token})
-query.equalTo("Searching", true)    
-query.                               
-query.select("DeviceToken", "Name")   // Restrict fields returned to "DeviceToken" and "Name"
+query.notEqualTo("deviceToken", {User's Device Token})
+query.equalTo("searching", true)    
+query.near("location", userGeoPoint)                                
+query.select("deviceToken", "Name")   // Restrict fields returned to "DeviceToken" and "Name"
