@@ -15,18 +15,22 @@ Parse.initialize(
 var DeviceLocations = Parse.Object.extend("DeviceLocations");
 var deviceLocation = new DeviceLocations();
 
-deviceLocation.set("UUID", "sampleUUID");
-deviceLocation.set("DeviceToken", "sampleToken");
-deviceLocation.set("Name", "Ann");
+**Note that a "DeviceLocations" table has been initialized in Parse. If not, it will be lazily initialized after the following code.**
 
-deviceLocation.save(null, {
-  success: function(deviceLocation) {
-    // Execute any logic that should take place after the object is saved.
+var DeviceLocations = Parse.Object.extend("DeviceLocations");
+var deviceLocation = new DeviceLocations();
+
+deviceLocation.save({
+  UUID: "sampleUUID3",
+  DeviceToken: "sampleToken3",
+  Name: "Ann3"
+}, {
+  success: function(gameScore) {
+    // The object was saved successfully.
     alert('New object created with objectId: ' + deviceLocation.id);
   },
-  error: function(deviceLocation, error) {
-    // Execute any logic that should take place if the save fails.
-    // error is a Parse.Error with an error code and message.
+  error: function(gameScore, error) {
+    // The save failed.
     alert('Failed to create new object, with error code: ' + error.message);
   }
 });
