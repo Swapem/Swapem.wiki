@@ -1,6 +1,7 @@
 Refer here for JS api:
 
-https://parse.com/docs/js/guide#objects
+https://parse.com/docs/js/guide
+https://parse.com/docs/js/api/classes/Parse.Query.html
 
 Application Id
 8ejr07x24pTYlxz76vCnQS1srDLuLH3mXTbPGJKh
@@ -26,28 +27,37 @@ Location data will be sent periodically by users to the DeviceLocations table wi
       "4aUKjPF9Pl39GkIv1d7UcpNQU4LeRpu2kYdnZ6dk");
 
 
+    // Parse Object
     var DeviceLocations = Parse.Object.extend("DeviceLocations");
+
+    // Data Instance of DeviceLocations table
     var deviceLocation = new DeviceLocations();
 
-    var point = new Parse.GeoPoint({latitude: 40.0, longitude: -30.0});
-    var point2 = new Parse.GeoPoint({latitude: 40.0, longitude: -40.0});
+    // User's location  
+    var userGeoPoint = new Parse.GeoPoint.current({
+        success: function(userGeoPoint){
+            console.log(userGeoPoint); 
 
-    deviceLocation.save({
-      uuid: "sampleUUID3",
-      deviceToken: "sampleToken3",
-      name: "Ann3",
-      searching: false,
-      location: point
-    }, {
-      success: function(gameScore) {
-        // The object was saved successfully.
-        alert('New object created with objectId: ' + deviceLocation.id);
-      },
-      error: function(gameScore, error) {
-        // The save failed.
-        alert('Failed to create new object, with error code: ' + error.message);
-      }
-    });
+            // Only if User's current location is successfully accessed then
+            // insert the value into the db.
+            deviceLocation.save({
+                uuid: "sampleUUID3",
+                deviceToken: "sampleToken3",
+                name: "Ann3",
+                searching: false,
+                location: userGeoPoint
+             },{
+              success: function(gameScore) {
+              // The object was saved successfully.
+              alert('New object created with objectId: ' + deviceLocation.id);
+              },
+              error: function(gameScore, error) {
+              // The save failed.
+              alert('Failed to create new object, with error code: ' + error.message);
+              }
+            });
+          }
+      });
 
 **Querying for Nearby Users**
 A scan for nearby users will be done through a query request to the DeviceLocations table. It will search for users with the following criteria.
