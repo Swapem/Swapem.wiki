@@ -29,5 +29,5 @@ Refer to the link for installation details.
     })
 
 
-1. UserInformation format
-2. How to add contacts
+1. UserInformation format described above (newPerson)
+2. How to add contacts (Contacts.addContact(...))
