@@ -76,3 +76,40 @@ query.notEqualTo("deviceToken", {User's Device Token})
 query.equalTo("searching", true)    
 query.withinKilometers("location", userGeoPoint, 0.1)    // Return those within 100m                                
 query.select("deviceToken", "Name")   // Restrict fields returned to "DeviceToken" and "Name"
+
+
+    // Parse Object
+    var DeviceLocations2 = Parse.Object.extend("DeviceLocations");
+    
+    // Query Instance of DeviceLocations table
+    var query = new Parse.Query(DeviceLocations2);
+    
+    // Build Up the Query
+    query.notEqualTo("deviceToken", "notThatToken");
+    query.select("deviceToken", "name");
+    
+    // User's location  
+    var userGeoPoint2 = new Parse.GeoPoint.current({
+        success: function(userGeoPoint2){
+            console.log(userGeoPoint2); 
+    
+            // If User's current location is successfully accessed, then set query to within
+            // 100m of this location
+            query.withinKilometers("location", userGeoPoint2, 0.1)
+    
+            // Initiate the query
+            query.find({
+                success: function(results) {
+                  alert("Successfully retrieved " + results.length + " users nearby.");
+                   // Do something with the returned Parse.Object values
+                  for (var i = 0; i < results.length; i++) {
+                    var object = results[i];
+                    alert(object.id + ' - ' + object.get('name'));
+                  }
+                },
+                 error: function(error) {
+                  alert("Error: " + error.code + " " + error.message);
+                }
+              });
+          }
+      });
