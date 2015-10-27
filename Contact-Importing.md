@@ -27,3 +27,7 @@ Refer to the link for installation details.
         console.log("added Junoh Lee to contacts list")
       }
     })
+
+
+1. UserInformation format
+2. How to add contacts
