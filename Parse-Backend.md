@@ -9,6 +9,7 @@ JavaScript Key
 4aUKjPF9Pl39GkIv1d7UcpNQU4LeRpu2kYdnZ6dk
 
 **Schema**
+
 DeviceLocations(UUID String, DeviceToken String, Name String, Searching Boolean, Location Geopoint)
 
 example entry -> (testUUID, testToken, Junoh, false, {40, 50})
@@ -30,8 +31,6 @@ Location data will be sent periodically by users to the DeviceLocations table wi
 
     var point = new Parse.GeoPoint({latitude: 40.0, longitude: -30.0});
     var point2 = new Parse.GeoPoint({latitude: 40.0, longitude: -40.0});
-    alert('km between point and point2: ' + point.kilometersTo(point2));
-    alert('radians between point and point2: ' + point.radiansTo(point2)); 
 
     deviceLocation.save({
       UUID: "sampleUUID3",
@@ -53,8 +52,17 @@ Location data will be sent periodically by users to the DeviceLocations table wi
 **Querying for Nearby Users**
 A scan for nearby users will be done through a query request to the DeviceLocations table. It will search for users with the following criteria.
 
+**Basic Query Structure**
+1. Create a Query Object
+2. Set conditions on the query
+3. find() -> Possible to define what to do on success.
+
 Search for users that:
 * Is not the user searching
 * Has "Searching" set to true
 * is within 100m
 
+query.notEqualTo("DeviceToken", {User's Device Token})
+query.equalTo("Searching", true)    
+query.                               
+query.select("DeviceToken", "Name")   // Restrict fields returned to "DeviceToken" and "Name"
