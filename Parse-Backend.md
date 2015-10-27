@@ -31,8 +31,8 @@ https://parse.com/docs/js/guide#objects
         // The object was saved successfully.
         alert('New object created with objectId: ' + deviceLocation.id);
       },
-  error: function(gameScore, error) {
-    // The save failed.
-    alert('Failed to create new object, with error code: ' + error.message);
+      error: function(gameScore, error) {
+        // The save failed.
+        alert('Failed to create new object, with error code: ' + error.message);
       }
     });
