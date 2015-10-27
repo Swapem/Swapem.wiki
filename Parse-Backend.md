@@ -62,7 +62,7 @@ Search for users that:
 * Has "Searching" set to true
 * is within 100m
 
-    query.notEqualTo("deviceToken", {User's Device Token})
-    query.equalTo("searching", true)    
-    query.near("location", userGeoPoint)                                
-    query.select("deviceToken", "Name")   // Restrict fields returned to "DeviceToken" and "Name"
+query.notEqualTo("deviceToken", {User's Device Token})
+query.equalTo("searching", true)    
+query.withinKilometers("location", userGeoPoint, 0.1)    // Return those within 100m                                
+query.select("deviceToken", "Name")   // Restrict fields returned to "DeviceToken" and "Name"
