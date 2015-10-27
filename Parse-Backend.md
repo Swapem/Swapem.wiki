@@ -34,5 +34,5 @@ https://parse.com/docs/js/guide#objects
   error: function(gameScore, error) {
     // The save failed.
     alert('Failed to create new object, with error code: ' + error.message);
-  }
-});
+      }
+    });
