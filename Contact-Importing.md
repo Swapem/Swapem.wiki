@@ -31,3 +31,4 @@ Refer to the link for installation details.
 
 1. UserInformation format described above (newPerson)
 2. How to add contacts (Contacts.addContact(...))
+3. Note that you need to grant permissions for the device to use the address book : Contacts.requestPermission(...)
